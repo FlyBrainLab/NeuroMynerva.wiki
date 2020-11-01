@@ -1,3 +1,9 @@
+# Processor API
+**TODO**
+
+# Dirty State API
+**TODO**
+
 # Client API
 
 In commit [db9eeed](https://github.com/FlyBrainLab/NeuroMynerva/commit/db9eeedb0db6a6fdd8c6359e35264c8c5206b722), a new API that tracks the status of `ClientConnection` was introduced. 
