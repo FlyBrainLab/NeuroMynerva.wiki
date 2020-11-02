@@ -1,3 +1,12 @@
+# Session API
+The concept of a `session` is meant to reflect the state of a widget:
+1. The kernel that the widget is connected to and the related information (`Kernel` id, `Kernel Path`, `Kernel Name`)
+2. The Processor that the widget is connected in the backend
+3. The `CommTarget` and `CommId` of the `comm` that the widget uses to communication with its kernel.
+
+All information can be accessed by the built-in icon on each FBLwidget's toolbar:
+![](https://github.com/FlyBrainLab/NeuroMynerva/blob/master/img/session_panel.png) 
+
 # Processor API
 The concept of `Processor` is directly related to the backend servers in Crossbar, an in fact synonymous with the [`Servers` described here](https://github.com/FlyBrainLab/FlyBrainLab/wiki/Installation#adding-new-servers).
 
