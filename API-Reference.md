@@ -15,7 +15,16 @@ All the following APIs are specified in the base `FBLWidget` class which are the
 2. `processorChanged`:  a signal that emits the name of the new processor when changed.
 
 # Dirty State API
-**TODO**
+The dirty state of the widget reflects whether there is unsaved changes that is required to be manually saved to layout restorer for state-persistence. The dirty state of widget will set the `dirty` state of the entire JupyterLab application, which will prompt user to save the state of the widgets to the widget tracker for restoration is user leaves or refreshes the webpage. It will _not_ prompt the user to save the widget state if the user closes the widget directly from within the JLab interface. See the related [issue](https://github.com/FlyBrainLab/NeuroMynerva/issues/19#issuecomment-719001563) for more details.
+
+## Related API
+The intended way of using the API is to call `setDirty` which will trigger an event `dirty` which can be used to handle changes in the dirty state.
+
+1. `setDirt(state: boolean): void`
+    1. `setDirty` to `true` (dirty) is typically emitted by the widget when the state changes.
+    2. `setDirty` for `false` (clean) is typically emitted by the extension when the state changes have been saved by the user to the layout restorer's stateDB.
+2. `isDirty: boolean`: a value to check if the state is dirty
+3. `dirty`:  a signal that emits the dirty state when changed 
 
 # Client API
 
