@@ -1,5 +1,18 @@
 # Processor API
-**TODO**
+The concept of `Processor` is directly related to the backend servers in Crossbar, an in fact synonymous with the [`Servers` described here](https://github.com/FlyBrainLab/FlyBrainLab/wiki/Installation#adding-new-servers).
+
+In essence, the `processor` keeps track of the backend databases that a given widget is connected to. It is a string attribute that corresponds to an entry in the [backend server settings schemas](https://github.com/FlyBrainLab/FlyBrainLab/wiki/Installation#server-setup-schema). 
+
+## Related APIs
+All the following APIs are specified in the base `FBLWidget` class which are then inherited by the children widgets (`Neu3DWidget`, `NeuGFXWidget`). New widget classes should put custom logic for when `processor` is changed inside the `set processor(newProcessor: string)` setter, and use `processorChanged` signal to monitor processor changes.
+
+1. `FFBOProcessor.NO_PROCESSOR = "No Processor"`: a constant that indicates `no processor` connected.
+2. `get processor(): string`: a getter that returns the string name of the processor currently connected to.
+3. `setProcessor(newProcessor: string, startUp=false)`: a function that sets the value of the processor 
+    1. Sets the `hasClient` and `dirty` states of the widget if either the `newProcessor` is `FFBOProcessor.NO_PROCESSOR` or is different from the current processor.
+    2. In children classes (`Neu3D`), the `startUp` flag allows for a different behavior at the initialization stage of the widget.
+4. `set processor(newProcessor: string)`: a setter that calls the `setProcessor(newProcessor: string, startUp=false)` API, with additional logic specified in the inherited child classes (like showing meshes associated with a given processor in `Neu3D`).
+2. `processorChanged`:  a signal that emits the name of the new processor when changed.
 
 # Dirty State API
 **TODO**
