@@ -74,4 +74,34 @@ webpack 5.55.1 compiled successfully in 375 ms
 You will need to refresh the browser to see the updated change.
 
 
+## Release Guide
+Neuromynerva is considered a [prebuilt extension](https://jupyterlab.readthedocs.io/en/stable/extension/extension_dev.html#distributing-a-prebuilt-extension) by JLab and can be released on both PyPI and NPM. 
+
+The preferred installation/upgrade is via PyPI (`pip install neuromynerva --upgrade`) so we mainly focus on PyPI installation for JLab 3.x+.
+
+Perform the following steps:
+0. Bump Version:
+    - Since the only place where the version is specified is in package.json under `version`, just change this value.
+1. Create distribution: `make dist`
+    - This will clean up the repository for any python dummy files before creating a pip wheel and a tar-ball in `dist/`
+2. Test local installation: `pip install dist/neuromynerva-x.x.xx-py3-none-any.whl` or `pip install dist/neuromynerva-x.x.xx.tar.gz`
+    - Sanity check to make sure that the changes are reflected and the package still works
+3. [Optional] Upload to TestPyPI: `twine upload -r testpypi dist/*`
+    - TestPyPI is like PyPI except for testing publishing
+4. [Optional] Test installation from TestPyPI: `pip install -i https://test.pypi.org/simple/ neuromynerva`
+    - This just installs from `test.pypi`, everything else is the same as `pip install neuromynerva`
+5. Upload to PyPI: `twin upload dist/*`
+6. Upload to NPM: `npm upload --access public`
+7. Tag the git commit and push to master: `git tag vx.x.xx && git push --tags`
+8. Create a release on GitHub with the latest version tag.
+    -  Include CHANGELOG in the release
+
+Some checks during the process:
+- [ ] Did I bump the package version?
+- [ ] Did the version of the installed packages match what I expect?
+- [ ] Did the desired features show up in the test installation?
+- [ ] Did I publish to both PyPI and NPM?
+- [ ] Did I create a new tagged release on GitHub 
+- [ ] Did I include a CHANGELOG with the release?
+
 
