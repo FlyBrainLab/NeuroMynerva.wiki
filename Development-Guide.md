@@ -90,7 +90,7 @@ Perform the following steps:
     - TestPyPI is like PyPI except for testing publishing
 4. [Optional] Test installation from TestPyPI: `pip install -i https://test.pypi.org/simple/ neuromynerva`
     - This just installs from `test.pypi`, everything else is the same as `pip install neuromynerva`
-5. Upload to PyPI: `twin upload dist/*`
+5. Upload to PyPI: `twine upload dist/*`
 6. Upload to NPM: `npm upload --access public`
 7. Tag the git commit and push to master: `git tag vx.x.xx && git push --tags`
 8. Create a release on GitHub with the latest version tag.
